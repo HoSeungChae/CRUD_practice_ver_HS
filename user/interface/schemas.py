@@ -1,6 +1,7 @@
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime
+from common.auth import CurrentUser, get_current_user
 
 class UserCreateDTO(BaseModel):
     name: str = Field(min_length=2, max_length=32)
@@ -27,3 +28,6 @@ class GetUserResponse(BaseModel):
     page: int
     users: list[UserV0]
 
+class UpdateUserBody(BaseModel):
+    name: str | None = Field(min_length=2, max_length=32, default=None)
+    password: str | None = Field(min_length=8, max_length=32, default=None)

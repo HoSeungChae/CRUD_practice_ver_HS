@@ -1,4 +1,4 @@
-from database imort database
+from datetime import datetime
 import time
 
 from fastapi import APIRouter
@@ -6,7 +6,7 @@ from fastapi import APIRouter
 router = APIRouter(prefix="/sync-test")
 
 def sync_task(num):
-    print("sync_task: " num)
+    print("sync_task: ", num)
     time.sleep(1)
     return num
 
